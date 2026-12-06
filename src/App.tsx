@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Nav from "./components/nav/Nav";
 import ShopTitle from "./components/nav/shopTitle";
 import ButtonWithSvg from "./components/ui/ButtonWithSvg";
+import FeaturesProduct from "./components/sestions/featuerProduct";
 //jsx icons -------------------------
 import MenuSvg from "./svgs/MenuSvg";
 function App() {
@@ -14,7 +15,7 @@ function App() {
   return (
     <>
       {/* //header --------------------------*/}
-      <header className="flex justify-between">
+      <header className="flex justify-between px-2 lg:px-[15%] ">
         <ShopTitle className="font-bold capitalize" text="zakaria shop" />
         <div>
           <ButtonWithSvg icon={MenuSvg} onClick={() => setIsMenuOpen(true)} />
@@ -23,7 +24,7 @@ function App() {
           >
             <div
               onClick={() => setIsMenuOpen(false)}
-              className="bg-black/40 fixed inset-0 z-10 backdrop-blur-[1px]"
+              className="bg-black/40 fixed inset-0 z-10 backdrop-blur-[1px] shrin"
             ></div>
             <nav
               className={`flex flex-col gap-4 fixed right-0 bottom-0 top-0 w-[60vw] bg-white shadow-2xl z-50 transition-all duration-300 ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
@@ -34,6 +35,12 @@ function App() {
         </div>
       </header>
       {/* end of header  -------------------------*/}
+      <main className="px-2">
+        <FeaturesProduct
+          containerClassName="overflow-hidden relative bg-orange-50"
+          childClassName=" flex"
+        />
+      </main>
     </>
   );
 }
