@@ -37,7 +37,7 @@ function App() {
       {/* end of header  -------------------------*/}
       <main className="px-2">
         <FeaturesProduct
-          containerClassName="overflow-hidden relative bg-orange-50"
+          containerClassName="overflow-hidden relative bg-orange-50 relative"
           childClassName=" flex"
         />
       </main>
