@@ -15,19 +15,25 @@ function App() {
   return (
     <>
       {/* //header --------------------------*/}
-      <header className="flex justify-between px-2 lg:px-[15%] ">
+      <header className="flex justify-between items-center px-2 py-4 lg:px-[15%] md:text-xl">
         <ShopTitle className="font-bold capitalize" text="zakaria shop" />
         <div>
-          <ButtonWithSvg icon={MenuSvg} onClick={() => setIsMenuOpen(true)} />
+          {/* //menu icon----------------- */}
+          <ButtonWithSvg
+            className="md:hidden"
+            icon={MenuSvg}
+            onClick={() => setIsMenuOpen(true)}
+          />
+          {/* ---------------------- */}
           <div
-            className={`${isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
+            className={`${isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"} md:opacity-100`}
           >
             <div
               onClick={() => setIsMenuOpen(false)}
-              className="bg-black/40 fixed inset-0 z-10 backdrop-blur-[1px] shrin"
+              className="bg-black/40 fixed inset-0 z-10 backdrop-blur-[1px] md:hidden"
             ></div>
             <nav
-              className={`flex flex-col gap-4 fixed right-0 bottom-0 top-0 w-[60vw] bg-white shadow-2xl z-50 transition-all duration-300 ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
+              className={`flex flex-col gap-4 fixed right-0 bottom-0 top-0 w-[60vw] bg-white shadow-2xl z-50 transition-all duration-300 ${isMenuOpen ? "translate-x-0" : "translate-x-full"}  md:translate-x-0 md:static md:flex-row md:shadow-none md:transition-none md:w-fit`}
             >
               <Nav />
             </nav>
