@@ -5,6 +5,7 @@ import Nav from "./components/nav/Nav";
 import ShopTitle from "./components/nav/shopTitle";
 import ButtonWithSvg from "./components/ui/ButtonWithSvg";
 import FeaturesProduct from "./components/sestions/featuerProduct";
+import ServiceWeOffer from "./components/sestions/serviceWeOffer";
 //jsx icons -------------------------
 import MenuSvg from "./svgs/MenuSvg";
 function App() {
@@ -47,6 +48,9 @@ function App() {
           childClassName=" flex"
         />
       </main>
+      <section>
+        <ServiceWeOffer />
+      </section>
     </>
   );
 }
