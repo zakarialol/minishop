@@ -34,7 +34,7 @@ const services = [
 ];
 export default function ServiceWeOffer() {
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 px-2 lg:px-[15%] my-10">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 px-2 lg:px-[10%] my-10">
       {services.map((service) => {
         return (
           <Service

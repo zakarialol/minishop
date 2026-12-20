@@ -1,4 +1,4 @@
-import type { svgIcon } from "../types/typeSvg";
+import type { svgIcon } from "../types/reusedtypes";
 export default function MenuSvg({ width = 24, height = 24 }: svgIcon) {
   return (
     <svg

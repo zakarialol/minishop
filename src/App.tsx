@@ -6,6 +6,8 @@ import ShopTitle from "./components/nav/shopTitle";
 import ButtonWithSvg from "./components/ui/ButtonWithSvg";
 import FeaturesProduct from "./components/sestions/featuerProduct";
 import ServiceWeOffer from "./components/sestions/serviceWeOffer";
+import ProductCards from "./components/sestions/productscards";
+import Categories from "./components/sestions/categories";
 //jsx icons -------------------------
 import MenuSvg from "./svgs/MenuSvg";
 function App() {
@@ -16,7 +18,7 @@ function App() {
   return (
     <>
       {/* //header --------------------------*/}
-      <header className="flex justify-between items-center px-2 py-4 lg:px-[15%] md:text-xl">
+      <header className="flex justify-between items-center px-2 py-4 sticky top-0 z-50 bg-white lg:px-[10%] md:text-xl ">
         <ShopTitle className="font-bold capitalize" text="zakaria shop" />
         <div>
           {/* //menu icon----------------- */}
@@ -42,14 +44,19 @@ function App() {
         </div>
       </header>
       {/* end of header  -------------------------*/}
-      <main className="px-2">
+      <main>
         <FeaturesProduct
           containerClassName="overflow-hidden relative bg-orange-50 relative"
           childClassName=" flex"
         />
       </main>
+      {/* // services -------- */}
       <section>
         <ServiceWeOffer />
+      </section>
+      {/* // cared and categories  */}
+      <section>
+        <ProductCards />
       </section>
     </>
   );

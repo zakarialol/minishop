@@ -11,7 +11,7 @@ export default function AddToCartButton({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-slate-700 ${className}`}
+      className={`rounded-full min-w-23.5 bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-slate-700 cursor-pointer ${className}`}
     >
       Add to cart
     </button>

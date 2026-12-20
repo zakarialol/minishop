@@ -2,7 +2,7 @@
 import { useContext } from "react";
 import { featuerData } from "../../context/featuerData.ts";
 //-----------------
-import { data } from "../../data/product";
+import data from "../../data/product";
 import DotBtn from "../ui/DotBtn";
 const featuerProduct = Object.entries(data)
   .map(([, items]) => {
@@ -20,7 +20,6 @@ export default function CarouselDot({ className = "" }: CarouselDot) {
   const { activeIndex, setActiveIndex } = context;
   //actions -----------
   function selectedFeatuer(index: number): void {
-    console.log("hello");
     setActiveIndex(index);
   }
   //tsx *****************

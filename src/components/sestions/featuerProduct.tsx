@@ -1,4 +1,4 @@
-import { data } from "../../data/product";
+import data from "../../data/product";
 //state **************************
 import { useEffect, useState } from "react";
 //context created ------------------
@@ -27,12 +27,9 @@ export default function FeaturesProduct({
 }: featuerProduct) {
   //state -----------------
   const [activeIndex, setActiveIndex] = useState<number>(0);
-  //useeffect logic ---
+  // useeffect logic ---
   useEffect(() => {
     const changingIndex = setInterval(() => {
-      console.log("hello world ...", activeIndex);
-      console.log(`${-(activeIndex % featuerProduct.length) * 100}%`);
-      // console.log()
       setActiveIndex((prev) => (prev + 1) % featuerProduct.length);
     }, 3000);
     return () => clearInterval(changingIndex);
@@ -61,9 +58,9 @@ export default function FeaturesProduct({
             return (
               <div
                 key={product.id}
-                className="flex flex-col gap-2 shrink-0 w-full justify-between md:flex-row lg:px-[15%] "
+                className="flex px-2 flex-col gap-2 shrink-0 w-full justify-between md:flex-row lg:px-[10%]  "
               >
-                <div className="h-75 sm:h-115 md:order-1">
+                <div className="h-75 flex-1 sm:h-115 md:order-1 2xl:flex-1">
                   <img
                     className="object-cover w-full h-full"
                     src={product.image}
@@ -71,7 +68,7 @@ export default function FeaturesProduct({
                   />
                 </div>
                 {/* //image info */}
-                <div className="flex justify-between gap-2 sm:gap-4 md:flex-col md:justify-center md:items-center">
+                <div className="flex justify-between gap-2 md:w-87.5 sm:gap-4 md:flex-col md:justify-center md:items-center 2xl:flex-1">
                   <p className="text-sm leading-relaxed text-gray-500 md:text-base">
                     {product.description}
                   </p>
