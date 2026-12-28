@@ -11,8 +11,8 @@ export type product = {
 };
 export type products = {
   headphones: product[];
-  chkara: product[];
-  snekers: product[];
+  bag: product[];
+  sneakers: product[];
   swatch: product[];
-  earpuds: product[];
+  earbuds: product[];
 };

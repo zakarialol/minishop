@@ -1,5 +1,7 @@
 import AddToCartButton from "./AddToCartButton";
 import ShopNowButton from "./ShopNowBtn";
+//
+import { memo } from "react";
 
 interface product {
   id: number;
@@ -14,7 +16,7 @@ interface prodcutProps {
   product: product;
   onClick?: () => void;
 }
-export default function ProductCard({ product, onClick }: prodcutProps) {
+export default memo(function ProductCard({ product, onClick }: prodcutProps) {
   return (
     <article className="group overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
       {/* Product image */}
@@ -62,4 +64,4 @@ export default function ProductCard({ product, onClick }: prodcutProps) {
       </div>
     </article>
   );
-}
+});

@@ -46,7 +46,7 @@ const data: products = {
     {
       id: 1,
       name: "Swatch",
-      price: 149,
+      price: 30,
       featured: true,
       category: "swatch",
       description:
@@ -56,7 +56,7 @@ const data: products = {
     {
       id: 2,
       name: "Swatch",
-      price: 149,
+      price: 20,
       featured: false,
       category: "swatch",
       description:
@@ -66,7 +66,7 @@ const data: products = {
     {
       id: 3,
       name: "Swatch",
-      price: 149,
+      price: 40,
       featured: false,
       category: "swatch",
       description:
@@ -76,7 +76,7 @@ const data: products = {
     {
       id: 4,
       name: "Swatch",
-      price: 149,
+      price: 9,
       featured: false,
       category: "swatch",
       description:
@@ -86,7 +86,7 @@ const data: products = {
     {
       id: 5,
       name: "Swatch",
-      price: 149,
+      price: 33,
       featured: false,
       category: "swatch",
       description:
@@ -96,7 +96,7 @@ const data: products = {
     {
       id: 6,
       name: "Swatch",
-      price: 149,
+      price: 44,
       featured: false,
       category: "swatch",
       description: "A versatile watch with a clean look for any occasion.",
@@ -105,7 +105,7 @@ const data: products = {
     {
       id: 7,
       name: "Swatch",
-      price: 149,
+      price: 190,
       featured: false,
       category: "swatch",
       description:
@@ -119,7 +119,7 @@ const data: products = {
     {
       id: 8,
       name: "Headphones",
-      price: 129,
+      price: 29,
       featured: true,
       category: "headphone",
       description:
@@ -129,7 +129,7 @@ const data: products = {
     {
       id: 9,
       name: "Headphones",
-      price: 129,
+      price: 39,
       featured: false,
       category: "headphone",
       description:
@@ -139,7 +139,7 @@ const data: products = {
     {
       id: 10,
       name: "Headphones",
-      price: 129,
+      price: 40,
       featured: false,
       category: "headphone",
       description:
@@ -149,7 +149,7 @@ const data: products = {
     {
       id: 11,
       name: "Headphones",
-      price: 129,
+      price: 49,
       featured: false,
       category: "headphone",
       description:
@@ -159,7 +159,7 @@ const data: products = {
     {
       id: 12,
       name: "Headphones",
-      price: 129,
+      price: 99,
       featured: false,
       category: "headphone",
       description: "A great everyday audio companion with a comfortable fit.",
@@ -168,7 +168,7 @@ const data: products = {
     {
       id: 13,
       name: "Headphones",
-      price: 129,
+      price: 999,
       featured: false,
       category: "headphone",
       description: "Enjoy your music in style with a modern headphone design.",
@@ -177,7 +177,7 @@ const data: products = {
     {
       id: 14,
       name: "Headphones",
-      price: 129,
+      price: 9,
       featured: false,
       category: "headphone",
       description: "Designed for convenient listening at home or on the go.",
@@ -186,11 +186,11 @@ const data: products = {
   ],
 
   // Bags ---------------------------
-  chkara: [
+  bag: [
     {
       id: 15,
       name: "Bag",
-      price: 149,
+      price: 39,
       featured: true,
       category: "chkara",
       description:
@@ -210,7 +210,7 @@ const data: products = {
     {
       id: 17,
       name: "Bag",
-      price: 149,
+      price: 99,
       featured: false,
       category: "chkara",
       description:
@@ -220,7 +220,7 @@ const data: products = {
     {
       id: 18,
       name: "Bag",
-      price: 149,
+      price: 199,
       featured: false,
       category: "chkara",
       description:
@@ -230,7 +230,7 @@ const data: products = {
     {
       id: 19,
       name: "Bag",
-      price: 149,
+      price: 49,
       featured: false,
       category: "chkara",
       description:
@@ -240,7 +240,7 @@ const data: products = {
     {
       id: 20,
       name: "Bag",
-      price: 149,
+      price: 19,
       featured: false,
       category: "chkara",
       description: "A stylish everyday bag with a design that stands out.",
@@ -258,11 +258,11 @@ const data: products = {
   ],
 
   // Sneakers -----------------------
-  snekers: [
+  sneakers: [
     {
       id: 22,
       name: "Sneakers",
-      price: 149,
+      price: 88,
       featured: true,
       category: "snekers",
       description:
@@ -272,7 +272,7 @@ const data: products = {
     {
       id: 23,
       name: "Sneakers",
-      price: 149,
+      price: 38,
       featured: false,
       category: "snekers",
       description:
@@ -282,7 +282,7 @@ const data: products = {
     {
       id: 24,
       name: "Sneakers",
-      price: 149,
+      price: 993,
       featured: false,
       category: "snekers",
       description:
@@ -292,7 +292,7 @@ const data: products = {
     {
       id: 25,
       name: "Sneakers",
-      price: 149,
+      price: 49,
       featured: false,
       category: "snekers",
       description:
@@ -302,7 +302,7 @@ const data: products = {
     {
       id: 26,
       name: "Sneakers",
-      price: 149,
+      price: 292,
       featured: false,
       category: "snekers",
       description: "A modern sneaker design that stands out wherever you go.",
@@ -311,7 +311,7 @@ const data: products = {
     {
       id: 27,
       name: "Sneakers",
-      price: 149,
+      price: 123,
       featured: false,
       category: "snekers",
       description: "Versatile sneakers made to match your everyday outfits.",
@@ -320,7 +320,7 @@ const data: products = {
     {
       id: 28,
       name: "Sneakers",
-      price: 149,
+      price: 898,
       featured: false,
       category: "snekers",
       description: "A casual sneaker style for comfortable everyday movement.",
@@ -329,11 +329,11 @@ const data: products = {
   ],
 
   // Earbuds ------------------------
-  earpuds: [
+  earbuds: [
     {
       id: 29,
       name: "Earbuds",
-      price: 149,
+      price: 99,
       featured: true,
       category: "earpuds",
       description:
@@ -343,7 +343,7 @@ const data: products = {
     {
       id: 30,
       name: "Earbuds",
-      price: 149,
+      price: 23,
       featured: false,
       category: "earpuds",
       description:
@@ -353,7 +353,7 @@ const data: products = {
     {
       id: 31,
       name: "Earbuds",
-      price: 149,
+      price: 99,
       featured: false,
       category: "earpuds",
       description:
@@ -363,7 +363,7 @@ const data: products = {
     {
       id: 32,
       name: "Earbuds",
-      price: 149,
+      price: 43,
       featured: false,
       category: "earpuds",
       description:
@@ -373,7 +373,7 @@ const data: products = {
     {
       id: 33,
       name: "Earbuds",
-      price: 149,
+      price: 290,
       featured: false,
       category: "earpuds",
       description:
@@ -383,7 +383,7 @@ const data: products = {
     {
       id: 34,
       name: "Earbuds",
-      price: 149,
+      price: 60,
       featured: false,
       category: "earpuds",
       description:
@@ -393,7 +393,7 @@ const data: products = {
     {
       id: 35,
       name: "Earbuds",
-      price: 149,
+      price: 93,
       featured: false,
       category: "earpuds",
       description:

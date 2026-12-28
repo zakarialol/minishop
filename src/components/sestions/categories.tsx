@@ -1,11 +1,18 @@
+import { useState, useEffect } from "react";
 // react states
 import FilterTitle from "../ui/Filtertitle";
 import data from "../../data/product";
 import CategoryBtn from "../ui/CategoryBtn";
+import type { SetStateAction } from "react";
 // --------------------type ------------------
 type category = keyof typeof data;
 interface categoresProps {
   className?: string;
+  category: string;
+  setCategory: React.Dispatch<SetStateAction<string>>;
+  setpricedSelected: React.Dispatch<
+    SetStateAction<{ min: number; max: number }>
+  >;
 }
 // object for prices ---------------
 interface PriceRange {
@@ -22,7 +29,16 @@ const priceRanges: PriceRange[] = [
   { label: "$50+", min: 50, max: Infinity },
 ];
 //! the function for tsx ------------
-export default function Categories({ className = "" }: categoresProps) {
+export default function Categories({
+  className = "",
+  category,
+  setCategory,
+  setpricedSelected,
+}: categoresProps) {
+  useEffect(() => {
+    console.log("category****=>", category);
+  }, [category]);
+  //------------stats
   const categories: category[] = Object.keys(data) as category[];
   return (
     <div className={className}>
@@ -30,8 +46,26 @@ export default function Categories({ className = "" }: categoresProps) {
       <div>
         <FilterTitle text="categories" />
         <div className="flex flex-col gap-4">
-          {categories.map((category) => (
-            <CategoryBtn category={category} />
+          <CategoryBtn
+            onclick={() => {
+              console.log("clicking on the all ");
+              setCategory("all");
+            }}
+            key={"all"}
+            category={category}
+            productCategory={"all"}
+          />
+          {categories.map((productCategory) => (
+            <CategoryBtn
+              onclick={() => {
+                setCategory((prev) =>
+                  prev === productCategory ? "all" : productCategory,
+                );
+              }}
+              key={productCategory}
+              category={category}
+              productCategory={productCategory}
+            />
           ))}
         </div>
       </div>
@@ -43,7 +77,17 @@ export default function Categories({ className = "" }: categoresProps) {
             key={price.label}
             className="flex items-center gap-2 cursor-pointer"
           >
-            <input type="radio" name="price" />
+            <input
+              type="radio"
+              name="price"
+              onChange={() =>
+                setpricedSelected((prev) => ({
+                  ...prev,
+                  min: price.min,
+                  max: price.max,
+                }))
+              }
+            />
             <div>{price.label}</div>
           </label>
         ))}
