@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 interface CustomCheckboxProps {
   onclick: () => void;
   className?: string;

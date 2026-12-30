@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 // react states
 import FilterTitle from "../ui/Filtertitle";
 import data from "../../data/product";
@@ -13,6 +13,7 @@ interface categoresProps {
   setpricedSelected: React.Dispatch<
     SetStateAction<{ min: number; max: number }>
   >;
+  pricedSelected: { min: number; max: number };
 }
 // object for prices ---------------
 interface PriceRange {
@@ -33,11 +34,13 @@ export default function Categories({
   className = "",
   category,
   setCategory,
+  pricedSelected,
   setpricedSelected,
 }: categoresProps) {
   useEffect(() => {
-    console.log("category****=>", category);
-  }, [category]);
+    console.log(pricedSelected, "selected category");
+    console.log(category, "category");
+  }, [pricedSelected]);
   //------------stats
   const categories: category[] = Object.keys(data) as category[];
   return (
@@ -80,13 +83,20 @@ export default function Categories({
             <input
               type="radio"
               name="price"
-              onChange={() =>
-                setpricedSelected((prev) => ({
-                  ...prev,
-                  min: price.min,
-                  max: price.max,
-                }))
+              checked={
+                price.min === pricedSelected.min &&
+                price.max === pricedSelected.max
               }
+              onChange={() => {}}
+              onClick={() => {
+                setpricedSelected((prev) => {
+                  const isselected =
+                    price.min === prev.min && price.max === prev.max;
+                  return isselected
+                    ? { ...prev, min: 0, max: Infinity }
+                    : { ...prev, min: price.min, max: price.max };
+                });
+              }}
             />
             <div>{price.label}</div>
           </label>

@@ -1,7 +1,12 @@
+//
 import AddToCartButton from "./AddToCartButton";
 import ShopNowButton from "./ShopNowBtn";
+//zustand store
+import { favoriteStore } from "../../store/favorite";
+//tsx
+import FavoriteBtn from "./favoriteBtn";
 //
-import { memo } from "react";
+import { memo, useEffect } from "react";
 
 interface product {
   id: number;
@@ -16,9 +21,21 @@ interface prodcutProps {
   product: product;
   onClick?: () => void;
 }
-export default memo(function ProductCard({ product, onClick }: prodcutProps) {
+export default memo(function ProductCard({ product }: prodcutProps) {
+  const favorite = favoriteStore((state) => state.favorites);
+  const toggleFavoriteBtn = favoriteStore((state) => state.toggleFavoriteBtn);
+  useEffect(() => {
+    console.log(favorite, "favorite");
+  }, [favorite]);
+
   return (
-    <article className="group overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
+    <article className="relative group overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
+      <FavoriteBtn
+        onClick={() => {
+          toggleFavoriteBtn(product.id);
+        }}
+        product={product}
+      />
       {/* Product image */}
       <div className="aspect-square overflow-hidden bg-gray-100">
         <img

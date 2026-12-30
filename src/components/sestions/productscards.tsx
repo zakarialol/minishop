@@ -1,5 +1,5 @@
 //react hooks
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useRef, useMemo } from "react";
 //tsx -----------------
 import ButtonWithSvg from "../ui/ButtonWithSvg";
 import Card from "../ui/Card";
@@ -14,7 +14,6 @@ import useScreenSize from "../../hooks/useScreenSize";
 import productsdata from "../../data/product.ts";
 //types --------------
 import type { product } from "../../types/reusedtypes.ts";
-import Category from "../ui/CategoryBtn.tsx";
 //typs *****************
 interface priceRege {
   min: number;
@@ -109,6 +108,7 @@ export default function ProductCards({}) {
           category={category}
           setCategory={setCategory}
           setpricedSelected={setpricedSelected}
+          pricedSelected={pricedSelected}
           className={`absolute top-[calc(100%+2px)] right-0 z-40 bg-white p-4 rounded-lg min-w-60 shadow-[0_4px_15px_rgba(0,0,0,0.22)] xl:block xl:static xl:shadow-none xl:pl-0  ${categoryIsOpen ? "block" : "hidden"}`}
         />
       </div>

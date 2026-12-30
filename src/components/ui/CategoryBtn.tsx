@@ -12,7 +12,7 @@ export default function Category({
 }: categoryProps) {
   //--------actions
   return (
-    <label className="text-start capitalize cursor-pointer">
+    <label className="flex items-center gap-2 capitalize cursor-pointer">
       <CustomCheckbox
         onclick={onclick}
         category={category}

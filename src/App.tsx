@@ -7,7 +7,6 @@ import ButtonWithSvg from "./components/ui/ButtonWithSvg";
 import FeaturesProduct from "./components/sestions/featuerProduct";
 import ServiceWeOffer from "./components/sestions/serviceWeOffer";
 import ProductCards from "./components/sestions/productscards";
-import Categories from "./components/sestions/categories";
 //jsx icons -------------------------
 import MenuSvg from "./svgs/MenuSvg";
 function App() {
