@@ -24,9 +24,6 @@ interface prodcutProps {
 export default memo(function ProductCard({ product }: prodcutProps) {
   const favorite = favoriteStore((state) => state.favorites);
   const toggleFavoriteBtn = favoriteStore((state) => state.toggleFavoriteBtn);
-  useEffect(() => {
-    console.log(favorite, "favorite");
-  }, [favorite]);
 
   return (
     <article className="relative group overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
@@ -65,16 +62,8 @@ export default memo(function ProductCard({ product }: prodcutProps) {
           </span>
           {/* //action buttons for card ******* * */}
           <div className="flex gap-2 flex-col lg:flex-row ">
-            <ShopNowButton
-              onClick={() => {
-                console.log("hello world");
-              }}
-            />
-            <AddToCartButton
-              onClick={() => {
-                console.log("hello world");
-              }}
-            />
+            <ShopNowButton onClick={() => {}} />
+            <AddToCartButton onClick={() => {}} />
           </div>
           {/* // end of actions button for card ************ */}
         </div>

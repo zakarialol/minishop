@@ -73,18 +73,10 @@ export default function FeaturesProduct({
                     {product.description}
                   </p>
                   <div className="flex gap-2 shrink-0">
-                    <ShopNowButton
-                      onClick={() => {
-                        console.log(
-                          "u just too good zakaria keep the good work and never give up ",
-                        );
-                      }}
-                    />
+                    <ShopNowButton onClick={() => {}} />
                     <AddToCartButton
                       className="w-fit h-fit"
-                      onClick={() => {
-                        console.log("add to cart succes fully");
-                      }}
+                      onClick={() => {}}
                     />
                   </div>
                 </div>

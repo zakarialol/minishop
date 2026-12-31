@@ -37,10 +37,6 @@ export default function Categories({
   pricedSelected,
   setpricedSelected,
 }: categoresProps) {
-  useEffect(() => {
-    console.log(pricedSelected, "selected category");
-    console.log(category, "category");
-  }, [pricedSelected]);
   //------------stats
   const categories: category[] = Object.keys(data) as category[];
   return (
@@ -51,7 +47,6 @@ export default function Categories({
         <div className="flex flex-col gap-4">
           <CategoryBtn
             onclick={() => {
-              console.log("clicking on the all ");
               setCategory("all");
             }}
             key={"all"}

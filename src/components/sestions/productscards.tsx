@@ -1,5 +1,5 @@
 //react hooks
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef, useMemo, useEffect } from "react";
 //tsx -----------------
 import ButtonWithSvg from "../ui/ButtonWithSvg";
 import Card from "../ui/Card";
@@ -43,26 +43,28 @@ export default function ProductCards({}) {
   const [currentPage, setCurrentPage] = useState(1);
   // Pagination calculations
   const productsPerPage = isMobile ? 8 : 12;
-  const totalPages = Math.ceil(allProducts.length / productsPerPage);
   const startIndex = (currentPage - 1) * productsPerPage;
-  const displayedProducts = allProducts
-    .filter(
-      (product) => {
-        const matchesSearch = product.name
-          .toLowerCase()
-          .includes(SearchValue.toLowerCase());
-        const pricerenge =
-          product.price > pricedSelected.min &&
-          product.price < pricedSelected.max;
-        const selectedcategory =
-          category === "all" ||
-          product.name.trim().toLowerCase() === category.trim().toLowerCase();
-        return matchesSearch && pricerenge && selectedcategory;
-      },
+  const displayedProducts = allProducts.filter(
+    (product) => {
+      const matchesSearch = product.name
+        .toLowerCase()
+        .includes(SearchValue.toLowerCase());
+      const pricerenge =
+        product.price > pricedSelected.min &&
+        product.price < pricedSelected.max;
+      const selectedcategory =
+        category === "all" ||
+        product.name.trim().toLowerCase() === category.trim().toLowerCase();
+      return matchesSearch && pricerenge && selectedcategory;
+    },
 
-      // SearchValue ? product.category.includes(SearchValue) : product,
-    )
-    .slice(startIndex, startIndex + productsPerPage);
+    // SearchValue ? product.category.includes(SearchValue) : product,
+  );
+  const totalPages = Math.ceil(displayedProducts.length / productsPerPage);
+  const produtswillBeDisplayed = displayedProducts.slice(
+    startIndex,
+    startIndex + productsPerPage,
+  );
   //--------------action ------------------
   // Navigation
   function nextPage() {
@@ -114,7 +116,7 @@ export default function ProductCards({}) {
       </div>
       {/* //-------------------- */}
       <div>
-        {displayedProducts.length === 0 && (
+        {produtswillBeDisplayed.length === 0 && (
           <div className="mb-6 flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
             <p className="text-center text-sm text-slate-600">
               No products found for
@@ -123,14 +125,17 @@ export default function ProductCards({}) {
           </div>
         )}
         <div className="grid xs:grid-cols-2  2xl:grid-cols-3 gap-8">
-          {(displayedProducts.length > 0 ? displayedProducts : lastSearch).map(
-            (product) => (
-              <Card key={product.id} product={product} />
-            ),
-          )}
+          {(produtswillBeDisplayed.length > 0
+            ? produtswillBeDisplayed
+            : lastSearch
+          ).map((product) => (
+            <Card key={product.id} product={product} />
+          ))}
         </div>
         {/* Pagination */}
-        <div className="flex justify-center items-center mt-8 gap-4 just">
+        <div
+          className={`flex justify-center items-center mt-8 gap-4 just  ${currentPage === 1 && totalPages === 1 ? "hidden" : "block"}`}
+        >
           <ButtonWithSvg
             className="cursor-pointer"
             disabled={currentPage === 1}
