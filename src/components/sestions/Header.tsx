@@ -2,7 +2,6 @@
 import { useState } from "react";
 //jsx
 import ButtonWithSvg from "../ui/ButtonWithSvg";
-import ShopTitle from "../nav/shopTitle";
 import Nav from "../nav/Nav";
 //icons
 import MenuSvg from "../../svgs/MenuSvg";
@@ -10,8 +9,10 @@ import MenuSvg from "../../svgs/MenuSvg";
 export default function header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   return (
-    <header className="flex justify-between items-center px-2 py-4 sticky top-0 z-50 bg-white lg:px-[10%] md:text-xl ">
-      <ShopTitle className="font-bold capitalize" text="zakaria shop" />
+    <header className="flex justify-between items-center px-2 py-4 sticky top-0 z-50 bg-white lg:px-[10%] md:text-xl  border-b border-slate-100 ">
+      <h2 className="text-2xl font-extrabold tracking-tight ">
+        Zakaria <span className="text-orange-500">Shop</span>
+      </h2>
       <div>
         {/* //menu icon----------------- */}
         <ButtonWithSvg
@@ -21,7 +22,7 @@ export default function header() {
         />
         {/* ---------------------- */}
         <div
-          className={`${isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"} md:opacity-100`}
+          className={`${isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"} md:pointer-events-auto md:opacity-100`}
         >
           <div
             onClick={() => setIsMenuOpen(false)}

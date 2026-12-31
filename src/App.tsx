@@ -11,17 +11,10 @@ function App() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route path="/minishop" element={<Home />} />
+        <Route path="/" element={<Home />} />
         <Route path="/favorites" element={<Favorites />} />
       </Route>
     </Routes>
-    // <>
-    //   {/* //header --------------------------*/}
-    //   <Header />
-    //   {/* end of header  -------------------------*/}
-    //   <Home />
-    //   <Footer />
-    // </>
   );
 }
 

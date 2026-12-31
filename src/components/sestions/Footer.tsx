@@ -20,7 +20,7 @@ export default function Footer() {
         {/* Brand info */}
         <div className="col-span-2 md:col-span-1">
           <h2 className="text-2xl font-extrabold tracking-tight text-white">
-            Zakaria <span className="text-orange-500">Shop.</span>
+            Zakaria <span className="text-orange-500">Shop</span>
           </h2>
 
           <p className="mt-3 max-w-sm text-sm leading-7 text-slate-400">
